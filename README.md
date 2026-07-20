@@ -2,12 +2,12 @@
 
 ## Overview
 
-This is a simplified Spring Boot application representing an advertising planning system. The core entities are:
+This is a simplified Spring Boot application representing an ordering system. The core entities are:
 
-- **Order**: A booking in the platform that groups several advertising campaigns together. It has a status, delivery type, and belongs to a business.
-- **Campaign**: An individual advertising campaign associated with an order. It inherits a delivery type and belongs to the same business as its order.
+- **Basket**: A customer's basket that groups several items together. It has a status, a delivery type, and belongs to a customer.
+- **Item**: An individual line item within a basket. It has a name, a quantity, and a price.
 
-Data is stored in-memory (no database required) and the application exposes REST endpoints to manage orders and campaigns. The focus of this exercise is on implementing business logic and validation rules, as well as writing unit tests to ensure correctness.
+Data is stored in-memory (no database required) and the application exposes REST endpoints to manage baskets and items. The focus of this exercise is on implementing business logic and validation rules, as well as writing unit tests to ensure correctness.
 
 ## Repo Structure
 

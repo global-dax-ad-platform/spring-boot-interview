@@ -1,21 +1,23 @@
-package com.global.dax.interview.model.order;
+package com.global.dax.interview.model.item;
 
-import com.global.dax.interview.model.DeliveryType;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 @Data
 @Builder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class Order {
+public class Item {
 
     private Integer id;
+    @NotNull private Integer basketId;
     @NotNull private String name;
-    @NotNull private OrderStatus status;
-    @NotNull private DeliveryType deliveryType;
-    @NotNull private Integer businessId;
+    @NotNull private Integer quantity;
+    @NotNull private BigDecimal price;
+    @NotNull private ItemStatus status;
 }
