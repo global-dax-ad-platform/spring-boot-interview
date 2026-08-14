@@ -8,9 +8,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.global.dax.interview.model.DeliveryType;
-import com.global.dax.interview.model.order.Order;
-import com.global.dax.interview.model.order.OrderStatus;
-import com.global.dax.interview.repository.OrderRepository;
+import com.global.dax.interview.model.basket.Basket;
+import com.global.dax.interview.model.basket.BasketStatus;
+import com.global.dax.interview.repository.BasketRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,10 +22,10 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
-class OrderControllerTest {
+class BasketControllerTest {
 
     private MockMvc mockMvc;
-    @Autowired private OrderRepository orderRepository;
+    @Autowired private BasketRepository basketRepository;
     @Autowired private WebApplicationContext webApplicationContext;
     @Autowired private ObjectMapper objectMapper;
 
@@ -33,62 +33,59 @@ class OrderControllerTest {
     void beforeEach() {
         this.mockMvc = MockMvcBuilders.webAppContextSetup(this.webApplicationContext).build();
 
-        orderRepository.truncate();
-        orderRepository.save(Order.builder()
-                                         .name("Campaign Q1")
-                                         .status(OrderStatus.DRAFT)
-                                         .deliveryType(DeliveryType.DIRECT)
-                                         .businessId(1)
+        basketRepository.truncate();
+        basketRepository.save(Basket.builder()
+                                         .status(BasketStatus.DRAFT)
+                                         .deliveryType(DeliveryType.HOME_DELIVERY)
+                                         .customerId(1)
                                          .build());
     }
 
     @Test
-    void getOrderById_returnsOrder() throws Exception {
-        mockMvc.perform(get("/order/1"))
+    void getBasketById_returnsBasket() throws Exception {
+        mockMvc.perform(get("/basket/1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(1))
-                .andExpect(jsonPath("$.name").value("Campaign Q1"))
+                .andExpect(jsonPath("$.customerId").value(1))
                 .andExpect(jsonPath("$.status").value("DRAFT"));
     }
 
     @Test
-    void getOrderById_returnsNotFound_whenOrderDoesNotExist() throws Exception {
-        mockMvc.perform(get("/order/99"))
+    void getBasketById_returnsNotFound_whenBasketDoesNotExist() throws Exception {
+        mockMvc.perform(get("/basket/99"))
                 .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.message").value("Order with id 99 not found"));
+                .andExpect(jsonPath("$.message").value("Basket with id 99 not found"));
     }
 
     @Test
-    void createOrder_returnsCreatedId() throws Exception {
-        final var order = Order.builder()
-                .name("New Campaign")
-                .status(OrderStatus.DRAFT)
-                .deliveryType(DeliveryType.DIRECT)
-                .businessId(1)
+    void createBasket_returnsCreatedId() throws Exception {
+        final var basket = Basket.builder()
+                .status(BasketStatus.DRAFT)
+                .deliveryType(DeliveryType.HOME_DELIVERY)
+                .customerId(1)
                 .build();
 
-        mockMvc.perform(post("/order")
+        mockMvc.perform(post("/basket")
                                 .contentType(MediaType.APPLICATION_JSON)
-                                .content(objectMapper.writeValueAsString(order)))
+                                .content(objectMapper.writeValueAsString(basket)))
                 .andExpect(status().isOk())
                 .andExpect(content().string("2"));
     }
 
     @Test
-    void createOrder_returnsBadRequest_whenValidationFails() throws Exception {
-        final var order = Order.builder()
-                .name("New Campaign")
-                .status(OrderStatus.BOOKED)
-                .deliveryType(DeliveryType.DIRECT)
-                .businessId(1)
+    void createBasket_returnsBadRequest_whenValidationFails() throws Exception {
+        final var basket = Basket.builder()
+                .status(BasketStatus.CONFIRMED)
+                .deliveryType(DeliveryType.HOME_DELIVERY)
+                .customerId(1)
                 .build();
 
-        mockMvc.perform(post("/order")
+        mockMvc.perform(post("/basket")
                                 .contentType(MediaType.APPLICATION_JSON)
-                                .content(objectMapper.writeValueAsString(order)))
+                                .content(objectMapper.writeValueAsString(basket)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("Order creation validation failed"))
-                .andExpect(jsonPath("$.errors[0].field").value("order"))
-                .andExpect(jsonPath("$.errors[0].message").value("Order must be in DRAFT status"));
+                .andExpect(jsonPath("$.message").value("Basket creation validation failed"))
+                .andExpect(jsonPath("$.errors[0].field").value("basket"))
+                .andExpect(jsonPath("$.errors[0].message").value("Basket must be in DRAFT status"));
     }
 }

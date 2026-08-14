@@ -1,4 +1,4 @@
-package com.global.dax.interview.model.campaign;
+package com.global.dax.interview.model.basket;
 
 import com.global.dax.interview.model.DeliveryType;
 import jakarta.validation.constraints.NotNull;
@@ -11,12 +11,10 @@ import lombok.NoArgsConstructor;
 @Builder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class Campaign {
+public class Basket {
 
     private Integer id;
-    @NotNull private Integer orderId;
-    @NotNull private String name;
-    @NotNull private CampaignStatus status;
+    @NotNull private BasketStatus status;
     @NotNull private DeliveryType deliveryType;
-    @NotNull private Integer businessId;
+    @NotNull private Integer customerId;
 }
