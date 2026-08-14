@@ -36,7 +36,7 @@ class ItemControllerTest {
                                         .basketId(1)
                                         .quantity(2)
                                         .price(new BigDecimal("9.99"))
-                                        .status(ItemStatus.DRAFT)
+                                        .status(ItemStatus.RESERVED)
                                         .build());
     }
 
@@ -47,7 +47,7 @@ class ItemControllerTest {
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.name").value("Widget"))
                 .andExpect(jsonPath("$.quantity").value(2))
-                .andExpect(jsonPath("$.status").value("DRAFT"));
+                .andExpect(jsonPath("$.status").value("RESERVED"));
     }
 
     @Test

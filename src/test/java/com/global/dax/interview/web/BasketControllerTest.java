@@ -75,7 +75,7 @@ class BasketControllerTest {
     @Test
     void createBasket_returnsBadRequest_whenValidationFails() throws Exception {
         final var basket = Basket.builder()
-                .status(BasketStatus.BOOKED)
+                .status(BasketStatus.CONFIRMED)
                 .deliveryType(DeliveryType.HOME_DELIVERY)
                 .customerId(1)
                 .build();
